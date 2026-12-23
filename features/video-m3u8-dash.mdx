@@ -1,0 +1,24 @@
+---
+title: "Video, HLS (M3U8), DASH & Audio"
+description: "Save MP4, HLS (.m3u8), and DASH web videos locally with weak-network auto-retry, 0.1s lossless clip trimming, and M4A audio extraction."
+---
+
+# Video, HLS (M3U8), DASH & Audio Extraction
+
+Modern websites rarely serve a single `.mp4` file. Most platforms split high-resolution video and audio into **HLS (`.m3u8`)** segments or **MPEG-DASH (`.mpd`)** tracks. OneTap Save detects, downloads, and remuxes them **100% locally** into a standard playable `.mp4`.
+
+## Key Capabilities
+
+| Capability | How It Works |
+|---|---|
+| **Direct MP4 / WebM** | Instant local save with resolution selector (unlimited on Free plan). |
+| **HLS (`.m3u8`) Merging** | Parallel segment downloading with 30s resettable timeout, 6 jittered anti-cache retries, and adaptive concurrency for unstable networks. |
+| **DASH Audio + Video Merge** | Automatically pairs split 1080p/4K video and audio tracks so your saved MP4 always has sound. |
+| **0.1s Lossless Clip Trimming** | Trim start and end timestamps before merging an HLS stream—save only the exact segment you need without re-encoding. |
+| **Lossless M4A / WAV Audio Extraction** | Extract audio-only tracks in one click, with optional local volume boost (up to 300%) and WAV export. |
+
+## Related Guides on onetapsave.com
+
+- [Best M3U8 & HLS Video Downloader Extensions (2026)](https://onetapsave.com/blog/best-m3u8-hls-downloader-extensions-2026)
+- [Best Tools to Extract Audio (M4A / WAV) from Web Videos](https://onetapsave.com/blog/best-extract-audio-from-web-video-m4a-mp3-extensions-2026)
+- [Why Chrome Extensions Cannot Download YouTube Videos](https://onetapsave.com/guides/why-chrome-extensions-cant-download-youtube)

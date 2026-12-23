@@ -1,0 +1,25 @@
+---
+title: "Offline Whisper & Soft-Subtitles"
+description: "Run offline local Whisper speech-to-text inside your browser and embed zero-reencode MP4 tx3g soft-subtitles using our open-source JS muxer."
+---
+
+# Offline Whisper & Bilingual MP4 Soft-Subtitles
+
+OneTap Save brings local AI transcription and professional subtitle muxing directly into your browser—**without uploading your audio or video to cloud APIs**.
+
+## Offline Browser Whisper (Zero Upload)
+
+- Runs **Whisper Tiny**, **Base (~290 MB)**, and **Small (~967 MB)** locally via **WebGPU / JavaScript** with automatic model mirror fallback.
+- Export formats:
+  - Timed **SRT** subtitles
+  - Timestamped plain text
+  - **AI Context Packs (`.md`)** ready to paste into ChatGPT, Claude, or DeepSeek
+  - 1-click **AI SRT Proofreading** prompt preserving exact timestamps
+
+## Pure-JS MP4 `tx3g` Soft-Subtitle Muxing (Open Source)
+
+OneTap Save extracts webpage, HLS, and DASH subtitle tracks (`SRT`, `VTT`, `ASS`, `TTML`), merges two languages into a **bilingual track**, and embeds standard ISO BMFF **`tx3g` soft-subtitles** directly into `.mp4` files with **zero video re-encoding**.
+
+Our core muxing library is open source on GitHub:
+- Repository: [github.com/onetapsave/mp4-tx3g-muxer](https://github.com/onetapsave/mp4-tx3g-muxer)
+- Deep dive: [Best Free Offline Video-to-Text & Local Whisper Subtitle Tools (2026)](https://onetapsave.com/blog/best-free-offline-video-to-text-whisper-tools-2026)

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "OneTap Save",
+  "colors": {
+    "primary": "#2563EB",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Official Website",
+        "href": "https://onetapsave.com/"
+      },
+      {
+        "label": "20 Free Local Tools",
+        "href": "https://onetapsave.com/tools/"
+      },
+      {
+        "label": "Support",
+        "href": "mailto:support@onetapsave.com"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Install Free",
+      "href": "https://onetapsave.com/#install"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "index",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/video-m3u8-dash",
+              "features/offline-whisper-subtitles",
+              "features/bulk-images-ecommerce",
+              "features/screenshots-privacy",
+              "features/free-local-tools"
+            ]
+          },
+          {
+            "group": "Comparisons & Reference",
+            "pages": [
+              "comparisons/vs-alternatives",
+              "reference/supported-formats",
+              "reference/faq-privacy"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/onetapsave",
+      "website": "https://onetapsave.com/"
+    },
+    "links": [
+      {
+        "header": "Product",
+        "items": [
+          {
+            "label": "OneTap Save Homepage",
+            "href": "https://onetapsave.com/"
+          },
+          {
+            "label": "Pricing",
+            "href": "https://onetapsave.com/pricing"
+          },
+          {
+            "label": "Supported Sites (165+)",
+            "href": "https://onetapsave.com/supported-sites"
+          },
+          {
+            "label": "20 Free Local Tools",
+            "href": "https://onetapsave.com/tools/"
+          }
+        ]
+      },
+      {
+        "header": "Install",
+        "items": [
+          {
+            "label": "Chrome Web Store",
+            "href": "https://chromewebstore.google.com/detail/hknnkacdjiegggmfcmdhhfkblfejmnbc"
+          },
+          {
+            "label": "Microsoft Edge Add-ons",
+            "href": "https://microsoftedge.microsoft.com/addons/detail/ipjpigidjabpmnahjnfokakadmplinjd"
+          },
+          {
+            "label": "Firefox Add-ons (Desktop & Android)",
+            "href": "https://addons.mozilla.org/firefox/addon/%E4%B8%80%E9%94%AE%E5%AD%98/"
+          }
+        ]
+      },
+      {
+        "header": "Resources",
+        "items": [
+          {
+            "label": "简体中文官网",
+            "href": "https://onetapsave.com/zh/"
+          },
+          {
+            "label": "日本語サイト",
+            "href": "https://onetapsave.com/ja/"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "https://onetapsave.com/privacy"
+          },
+          {
+            "label": "Telegram Community",
+            "href": "https://t.me/onetapsave"
+          }
+        ]
+      }
+    ]
+  }
+}
