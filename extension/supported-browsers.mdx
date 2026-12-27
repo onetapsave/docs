@@ -1,0 +1,31 @@
+---
+title: "Supported Browsers & Platforms"
+description: "Complete compatibility guide for OneTap Save across Chrome, Edge, Firefox, Brave, Naver Whale, Desktop App, and Android."
+---
+
+OneTap Save runs natively across every major desktop and mobile platform with a single unified **6-in-1 OneTap Pro** account (up to 5 devices).
+
+## Desktop Browsers
+
+| Browser | Minimum Version | Install Source | Notes |
+| :--- | :--- | :--- | :--- |
+| **Google Chrome** | 121+ | [Chrome Web Store](https://chromewebstore.google.com/detail/hknnkacdjiegggmfcmdhhfkblfejmnbc) | Full support for MV3, OPFS, Side Panel, WebGPU |
+| **Microsoft Edge** | 121+ | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ipjpigidjabpmnahjnfokakadmplinjd) | Full support; direct access in Mainland China |
+| **Firefox** | 140+ | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/%E4%B8%80%E9%94%AE%E5%AD%98/) | Native Gecko MV3 build (Desktop & Android) |
+| **Brave Browser** | Chromium 121+ | [Chrome Web Store](https://chromewebstore.google.com/detail/hknnkacdjiegggmfcmdhhfkblfejmnbc) | Full support including automatic OAuth fallback for Google Drive & `brave://extensions/shortcuts` |
+| **Naver Whale** | Chromium 121+ | [Whale Store](https://store.whale.naver.com/detail/hdandgigfhcmncfkkooidfldkoombbpp) | Official store listing |
+| **Opera / Vivaldi** | Chromium 121+ | Chrome Web Store | Supported via Chromium extension compatibility |
+
+<Note>
+**Brave Browser & Shields**: Brave disables Chrome's native `chrome.identity.getAuthToken` API. OneTap Save automatically detects Brave (and falls back cleanly even inside MV3 Service Workers) to use standard `launchWebAuthFlow` for Google Drive and popup OAuth for OneTap Membership.
+</Note>
+
+## Standalone Apps (Desktop & Mobile)
+
+- **Windows / macOS / Linux Desktop App** ([Download](/https://onetapsave.com/desktop/) · [Microsoft Store](https://apps.microsoft.com/detail/9NBBGVL7V0HF)): Ideal for >200 MB HLS/DASH streams, clipboard auto-detection, and frame-by-frame preview.
+- **Android Native APK** ([Download](https://onetapsave.com/android/)): Built-in sniffing browser + 20 zero-upload offline tools. You can also install the extension directly in **Microsoft Edge for Android** or **Firefox for Android**.
+
+## Compliance Boundaries
+
+- **No YouTube video downloads** in store-distributed browser extensions (strictly follows Chrome Web Store policy).
+- **No DRM bypass**: Encrypted streams protected by Widevine, FairPlay, or PlayReady are never circumvented.

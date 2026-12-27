@@ -1,0 +1,39 @@
+---
+title: "Extension Settings, Filters & Output Containers"
+description: "Configure sniffing noise filters, domain blocklist, badge audio behavior, lossless MP4/MOV/MKV output, and keyboard shortcuts."
+---
+
+Open **Settings** from the OneTap Save popup gear icon (or right-click the toolbar icon → **Options**) to tune detection noise and output formats.
+
+## Sniffing Noise-Reduction Trio
+
+Busy websites often load tiny ad clips, tracking chimes, or background music. OneTap Save gives you three independent controls to keep the toolbar badge clean:
+
+1. **Minimum File Size Filter (`10 KB` / `100 KB` / `1 MB` / `2 MB`)**
+   - Ignores progressive direct video/audio files smaller than your chosen threshold (recommended: **100 KB** to filter ad bumpers and UI sound effects).
+   - Never blocks HLS (`.m3u8`) or DASH (`.mpd`) playlists whose manifest file itself is only a few kilobytes.
+2. **Site Blocklist (up to 200 domains)**
+   - Add `example.com` or `*.example.com` in **Settings → Site Blocklist** to completely mute detection and downloads on noisy or internal work sites.
+   - Takes effect immediately and can be exported/imported via JSON or `chrome.storage.sync`.
+3. **Exclude Background Audio from Toolbar Badge (Default: Off)**
+   - Standalone `.mp3` / `.m4a` / `.aac` background audio files do **not** light up or inflate the toolbar badge count by default.
+   - You can still view and download detected audio by clicking the extension icon, or turn on **Include background audio in badge** in Settings if you frequently save audio tracks.
+
+## Lossless HLS / DASH Output Container (`MP4` / `MOV` / `MKV`)
+
+Under **Settings → Appearance & Output**, choose your preferred container for merged HLS and DASH downloads:
+
+| Container | Best For | Processing | Quality Loss |
+| :--- | :--- | :--- | :--- |
+| **MP4** (default) | Universal playback (phones, web, Windows, macOS) | Lossless local mux | None (0% re-encode) |
+| **MOV** | macOS QuickTime, Final Cut Pro, DaVinci Resolve | Lossless QuickTime `ftyp` remux | None (0% re-encode) |
+| **MKV** | Archiving, VLC, mpv, multi-platform media servers | Pure-JS lossless Matroska EBML mux | None (0% re-encode) |
+
+<Tip>
+All three containers run 100% locally inside your browser with zero FFmpeg/WASM overhead and zero server upload. If a stream uses an unsupported experimental codec, OneTap Save safely falls back to `.mp4` so your download never fails.
+</Tip>
+
+## Custom Download Subfolder & Shortcuts
+
+- **Download Subfolder**: Save all OneTap Save downloads inside a dedicated subfolder (default `OneTapSave/`) under your browser's Downloads directory.
+- **Keyboard Shortcuts**: Click **Configure shortcuts** in Settings to open `chrome://extensions/shortcuts` (Chrome), `brave://extensions/shortcuts` (Brave), `edge://extensions/shortcuts` (Edge), or `about:addons` (Firefox).

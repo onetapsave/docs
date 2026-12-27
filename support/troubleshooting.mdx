@@ -1,0 +1,30 @@
+---
+title: "Troubleshooting & 1-Click Issue Reporting"
+description: "Fix undetected streams, incomplete HLS downloads, Brave Shields issues, cloud sync errors, and send 1-click diagnostics."
+---
+
+## Video or Stream Not Detected
+
+1. **Press Play for 2–3 seconds**: Many modern video players lazy-load `.m3u8` / `.mpd` playlists only after playback begins.
+2. **Check your Site Blocklist & Size Filter**: Open **Settings → Site Blocklist** to make sure the domain isn't muted, and check **Minimum File Size Filter** if you are trying to grab a short clip.
+3. **Check for DRM**: Netflix, Disney+, Prime Video, and other DRM-encrypted players use Widevine/FairPlay; OneTap Save displays a DRM notice and does not bypass encryption.
+4. **Refresh after installing**: Tabs opened before installing OneTap Save need one refresh so content scripts can attach.
+
+## Large HLS / DASH Downloads (>200 MB)
+
+- Keep the browser open while local OPFS assembly completes.
+- If a download is interrupted by weak Wi-Fi or expiring CDN tokens, click **Resume** — completed segments are cached locally in OPFS so you don't restart from zero.
+- For multi-gigabyte streams or unstable networks, click **Open in Desktop App** to hand off seamlessly to the OneTap Desktop Client.
+
+## Brave Browser & Shields
+
+- **Google Drive auth**: OneTap Save automatically switches from `getAuthToken` to `launchWebAuthFlow` on Brave. If a popup is blocked, allow popups for `accounts.google.com`.
+- **Web page tools**: If Brave Shields is set to *Aggressive* fingerprinting protection, canvas-based web tools may show minor noise; switch Shields to *Standard* on `onetapsave.com` or `onetapwatermark.com`.
+
+## 1-Click Domain Report
+
+If a public, non-DRM site fails to detect or download:
+
+1. Click the **Report Issue** button inside the OneTap Save popup on that page.
+2. Select the issue category (not detected / download failed / wrong quality / website support).
+3. OneTap Save attaches structured diagnostics (browser type, extension version, HTTP status, failure stage — no cookies or private media content) so our team can reproduce and ship a fix quickly.

@@ -41,6 +41,13 @@
             ]
           },
           {
+            "group": "Extension & Browsers",
+            "pages": [
+              "extension/supported-browsers",
+              "extension/settings-and-filters"
+            ]
+          },
+          {
             "group": "Core Features",
             "pages": [
               "features/video-m3u8-dash",
@@ -51,10 +58,26 @@
             ]
           },
           {
-            "group": "Comparisons & Reference",
+            "group": "Cloud Storage Setup",
             "pages": [
+              "cloud/google-drive-onedrive-dropbox",
+              "cloud/aws-s3-cloudflare-r2"
+            ]
+          },
+          {
+            "group": "Account & Billing",
+            "pages": [
+              "account/membership-and-bookmarks",
+              "account/billing-and-refunds"
+            ]
+          },
+          {
+            "group": "Support & Reference",
+            "pages": [
+              "support/troubleshooting",
               "comparisons/vs-alternatives",
               "reference/supported-formats",
+              "reference/glossary",
               "reference/faq-privacy"
             ]
           }

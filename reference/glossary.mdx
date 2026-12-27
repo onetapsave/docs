@@ -1,0 +1,47 @@
+---
+title: "Glossary"
+description: "Definitions of 28 streaming, video container, subtitle, cloud storage, and browser extension terms used in OneTap Save."
+---
+
+## Streaming & Video Protocols
+
+- **HLS (HTTP Live Streaming)**: Apple's adaptive streaming protocol that splits video into short segments indexed by an `.m3u8` playlist.
+- **M3U8**: UTF-8 playlist file used by HLS. A *master playlist* lists available resolutions/audio tracks; a *media playlist* lists individual `.ts` or `.m4s` segments.
+- **DASH (Dynamic Adaptive Streaming over HTTP)**: ISO standard adaptive streaming protocol using `.mpd` manifests (commonly used by Reddit `v.redd.it`, Bilibili, and Vimeo).
+- **MPD (Media Presentation Description)**: XML manifest file describing DASH video/audio tracks, bitrates, and segment URLs.
+- **ABR (Adaptive Bitrate Streaming)**: Technique where video players switch quality dynamically based on network speed.
+- **Progressive Download**: A single complete video file (such as a direct `.mp4`) served over one HTTP URL rather than split into segments.
+- **Segments (`.ts` / `.m4s`)**: Short 2–10 second chunks of an HLS or DASH stream that OneTap Save downloads in parallel and merges locally.
+- **Manifest**: Index file (`.m3u8` or `.mpd`) that tells the player and downloader where to fetch media segments and separate audio tracks.
+- **Muxing (Multiplexing)**: Combining separate video, audio, and subtitle elementary streams into one playable container file.
+- **Remuxing (Transmuxing)**: Repackaging streams from one container to another (for example, TS → MP4, MP4 → MOV, or MP4 → MKV) **without re-encoding**, preserving 100% original quality in milliseconds.
+- **Transcoding**: Decoding and re-encoding video/audio into a different codec or bitrate (slower and lossy compared to remuxing).
+- **Container**: Wrapper file format (MP4, MOV, MKV, WebM) that holds encoded video, audio, and subtitle tracks together.
+- **Codec**: Compression algorithm used to encode media (such as H.264/AVC, H.265/HEVC, VP9, AV1 for video; AAC, Opus, MP3 for audio).
+- **`tx3g` Soft Subtitles**: Standard timed-text subtitle track embedded natively inside MP4 containers via OneTap Save's open-source [`mp4-tx3g-muxer`](https://github.com/onetapsave/mp4-tx3g-muxer) library with zero video re-encoding.
+- **WebGPU / Local Whisper**: Browser-native GPU acceleration used to run OpenAI Whisper speech-to-text and LaMa AI watermark removal 100% locally on your device.
+
+## File Formats
+
+- **MP4 (ISO BMFF)**: Most widely compatible video container across phones, browsers, and desktop players.
+- **MOV (QuickTime)**: Apple's ISO BMFF container preferred by QuickTime, Final Cut Pro, and macOS video editors; losslessly remuxed from MP4 by OneTap Save.
+- **MKV (Matroska)**: Open-source EBML container popular for archiving, VLC/mpv playback, and multi-track media libraries.
+- **WebM**: Open web video container typically carrying VP9 or AV1 video and Opus audio.
+- **MPEG-TS (`.ts`)**: Transport stream segment format historically used by HLS playlists.
+- **M4A**: Audio-only MP4 container holding lossless-extracted AAC audio.
+- **WebP / AVIF**: Modern web image formats that OneTap Save can batch-convert locally into standard JPG or PNG for compatibility with Photoshop and Office.
+
+## Cloud Storage & Uploads
+
+- **OAuth 2.0**: Industry-standard authorization protocol letting OneTap Save upload to your Google Drive, OneDrive, or Dropbox without ever seeing your password.
+- **Resumable / Multipart Upload**: Splitting large files into chunks so uploads can recover from network drops without restarting from 0%.
+- **CORS (Cross-Origin Resource Sharing)**: Bucket security policy required by AWS S3 and Cloudflare R2 so your browser can upload directly to your bucket.
+- **Egress Fees**: Data transfer charges billed by cloud providers when downloading files out of storage (Cloudflare R2 charges \$0 egress).
+- **WebDAV**: HTTP-based file protocol supported by Synology, QNAP, Nextcloud, and Alist for self-hosted NAS backup.
+
+## Browser & Web Architecture
+
+- **Manifest V3 (MV3)**: Current security-hardened browser extension platform using ephemeral Service Workers instead of persistent background pages.
+- **OPFS (Origin Private File System)**: High-speed, sandboxed local browser storage used by OneTap Save to assemble large HLS/DASH downloads without exhausting RAM.
+- **SPA (Single-Page Application)**: Websites (like X, TikTok, Instagram, Bilibili) that switch videos without full page reloads.
+- **DRM (Digital Rights Management)**: Hardware/software content encryption (Widevine, FairPlay, PlayReady) that OneTap Save respects and never bypasses.

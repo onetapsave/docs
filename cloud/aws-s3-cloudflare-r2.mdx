@@ -1,0 +1,65 @@
+---
+title: "AWS S3, Cloudflare R2 & WebDAV (NAS) Setup"
+description: "Step-by-step IAM policy, bucket CORS JSON, and WebDAV/NAS configuration for direct browser-to-cloud uploads."
+---
+
+For power users, teams, and self-hosters, OneTap Save supports direct browser-to-storage uploads to **Amazon S3**, **Cloudflare R2** (zero egress fees), and any **WebDAV / NAS** server (Synology, QNAP, Alist, Nextcloud).
+
+## 1. AWS S3 Minimal IAM Policy
+
+Create a dedicated IAM user in AWS Console with **only** the permissions required for your target bucket (replace `YOUR_BUCKET_NAME`):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:DeleteObject",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::YOUR_BUCKET_NAME",
+        "arn:aws:s3:::YOUR_BUCKET_NAME/*"
+      ]
+    }
+  ]
+}
+```
+
+## 2. Bucket CORS Configuration (AWS S3 & Cloudflare R2)
+
+Because OneTap Save uploads directly from your browser without proxying through a third-party server, your bucket must allow browser `PUT`/`POST` requests. Paste this CORS rule in **S3 → Permissions → CORS** or **Cloudflare R2 → Bucket → Settings → CORS Policy**:
+
+```json
+[
+  {
+    "AllowedOrigins": [
+      "chrome-extension://*",
+      "moz-extension://*",
+      "https://onetapsave.com"
+    ],
+    "AllowedMethods": ["GET", "PUT", "POST", "HEAD", "DELETE"],
+    "AllowedHeaders": ["*"],
+    "ExposeHeaders": ["ETag"],
+    "MaxAgeSeconds": 3600
+  }
+]
+```
+
+## 3. Cloudflare R2 Endpoint Format
+
+- **Endpoint URL**: `https://<YOUR_ACCOUNT_ID>.r2.cloudflarestorage.com`
+- **Region**: `auto`
+- **Access Key ID / Secret Access Key**: Generated under **R2 → Manage R2 API Tokens** (Object Read & Write permission).
+
+## 4. WebDAV / Home NAS
+
+1. Enable HTTPS WebDAV on your NAS (Synology DSM, QNAP, Nextcloud, or Alist).
+2. In **Settings → Cloud Backup → WebDAV**, enter your WebDAV base URL, username, password, and target folder.
+3. Click **Test Connection** to verify before enabling auto-upload.

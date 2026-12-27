@@ -1,0 +1,29 @@
+---
+title: "Google Drive, OneDrive & Dropbox Setup"
+description: "Connect your own cloud storage to automatically back up completed OneTap Save downloads directly from your browser."
+---
+
+OneTap Save Pro lets you **automatically upload** finished downloads directly from your browser to your own cloud drive—files never pass through OneTap Save's servers.
+
+## Supported Consumer Cloud Drives
+
+| Provider | Auth Method | Folder Structure | Auto-Upload |
+| :--- | :--- | :--- | :--- |
+| **Google Drive** | OAuth 2.0 (scoped to files created by OneTap Save) | `OneTap Save/` (+ optional site/creator subfolders) | Yes |
+| **Microsoft OneDrive** | OAuth 2.0 PKCE (works directly in China without VPN) | `Apps/OneTap Save/` | Yes |
+| **Dropbox** | OAuth 2.0 App Folder | `Apps/OneTap Save/` | Yes |
+| **Baidu Netdisk** | OAuth 2.0 | `/apps/OneTapSave/` | Yes |
+
+## Connecting Google Drive (Chrome, Edge & Brave)
+
+1. Open **Settings → Cloud Backup → Google Drive** and click **Connect**.
+2. On **Chrome**, native Google Sign-In authorizes the `drive.file` scope (OneTap Save can only see files it creates—never your existing Drive files).
+3. On **Edge, Brave, Opera, Vivaldi, or Naver Whale**, OneTap Save automatically uses the standard browser OAuth popup (`launchWebAuthFlow`) so you never hit `getAuthToken` errors.
+4. Toggle **Auto-upload finished downloads** on. You can also click **Open OneTap Save folder on the web** at any time.
+
+## Connecting OneDrive or Dropbox
+
+1. Open **Settings → Cloud Backup** and choose **OneDrive** or **Dropbox**.
+2. Sign in through the official Microsoft or Dropbox OAuth window.
+3. Tokens are stored locally on your device (`chrome.storage.local`) and never synced to OneTap Save servers.
+4. Click **Disconnect** at any time to revoke and clear local tokens immediately.
